@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sensor Monitoring Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="title-group">
+      <h1>Sensor Monitoring Dashboard</h1>
+      <div class="status-indicator">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">All systems normal</span>
+      </div>
+    </div>
+    <div class="mode-toggle">
+      <label>
+        <input type="checkbox" id="modeToggle">
+        Manual Input Mode
+      </label>
+    </div>
+  </header>
+
+  <!-- Sensor Cards -->
+  <section class="sensor-grid">
+    <div class="sensor-card" id="tempCard">
+      <h2>Temperature</h2>
+      <p class="value"><span id="tempValue">--</span> °C</p>
+      <p class="minmax">Min <span id="tempMin">--</span> &nbsp;|&nbsp; Max <span id="tempMax">--</span></p>
+      <input type="range" id="tempInput" min="0" max="50" value="25" class="manual-input hidden">
+    </div>
+
+    <div class="sensor-card" id="humidityCard">
+      <h2>Humidity</h2>
+      <p class="value"><span id="humidityValue">--</span> %</p>
+      <p class="minmax">Min <span id="humidityMin">--</span> &nbsp;|&nbsp; Max <span id="humidityMax">--</span></p>
+      <input type="range" id="humidityInput" min="0" max="100" value="50" class="manual-input hidden">
+    </div>
+
+    <div class="sensor-card" id="voltageCard">
+      <h2>Voltage</h2>
+      <p class="value"><span id="voltageValue">--</span> V</p>
+      <p class="minmax">Min <span id="voltageMin">--</span> &nbsp;|&nbsp; Max <span id="voltageMax">--</span></p>
+      <input type="range" id="voltageInput" min="180" max="260" value="220" class="manual-input hidden">
+    </div>
+  </section>
+
+  <!-- Chart -->
+  <section class="chart-section">
+    <h2>Live Readings</h2>
+    <canvas id="sensorChart"></canvas>
+  </section>
+
+  <!-- Alert Log -->
+  <section class="alert-section">
+    <h2>Alert Log</h2>
+    <ul id="alertLog">
+      <li class="no-alerts">No alerts yet</li>
+    </ul>
+  </section>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 24px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dashboard-header h1 {
+  font-size: 1.6rem;
+  color: #f8fafc;
+}
+
+.title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.status-dot.alert {
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+}
+
+.mode-toggle label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.sensor-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.sensor-card h2 {
+  font-size: 1rem;
+  color: #94a3b8;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.sensor-card .value {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #f8fafc;
+  transition: color 0.4s ease;
+}
+
+.sensor-card .minmax {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 6px;
+}
+
+.sensor-card.alert {
+  border-color: #ef4444;
+  background: #3f1d1d;
+}
+
+.sensor-card.alert .value {
+  color: #fca5a5;
+}
+
+.manual-input {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.hidden {
+  display: none;
+}
+
+.chart-section, .alert-section {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.chart-section h2, .alert-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+  color: #f8fafc;
+}
+
+#sensorChart {
+  max-height: 300px;
+}
+
+#alertLog {
+  list-style: none;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+#alertLog li {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #3f1d1d;
+  color: #fca5a5;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+#alertLog li.no-alerts {
+  background: transparent;
+  color: #64748b;
+  font-style: italic;
+}
